@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIUTEBM University - Research Student Registration</title>
+<style>
+  :root { --navy:#0b3d66; --teal:#1a9bb0; --light:#eef6f9; --red:#d62828; --green:#1b7a33; --text:#1d2b36; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--light); color:var(--text); }
+  header { background:var(--navy); color:#fff; padding:18px 24px; display:flex; align-items:center; gap:16px; }
+  header img { height:70px; background:#fff; border-radius:6px; padding:4px; }
+  header h1 { margin:0; font-size:1.5rem; }
+  header p { margin:4px 0 0; font-size:.9rem; opacity:.85; }
+  main { max-width:760px; margin:28px auto; padding:0 16px; }
+  .card { background:#fff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.08); padding:28px; }
+  h2 { color:var(--navy); margin-top:0; text-align:center; }
+  .warning { color:var(--red); font-weight:bold; border:2px solid var(--red); background:#fff0f0; padding:12px 14px; border-radius:8px; margin-bottom:18px; text-align:center; }
+  .fee { text-align:center; background:#e8f4f8; border-radius:8px; padding:14px; margin-bottom:22px; }
+  .fee .label { font-size:.9rem; color:#4a5d68; }
+  .fee .amount { font-size:1.8rem; font-weight:bold; color:var(--navy); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .full { grid-column:1 / -1; }
+  label { display:block; font-weight:600; margin-bottom:6px; font-size:.92rem; }
+  input, select, textarea { width:100%; padding:10px 12px; border:1px solid #b9c8d1; border-radius:6px; font-size:.95rem; font-family:inherit; }
+  textarea { resize:vertical; min-height:70px; }
+  .hint { font-size:.8rem; color:#5b6b76; margin-top:4px; }
+  button.primary { width:100%; margin-top:22px; padding:14px; background:var(--teal); color:#fff; border:none; border-radius:8px; font-size:1rem; font-weight:bold; cursor:pointer; }
+  button.primary:hover { background:var(--navy); }
+  button:disabled { background:#9ab !important; cursor:not-allowed; }
+  .error { color:var(--red); font-size:.9rem; margin-top:10px; display:none; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:100; }
+  .modal-bg.open { display:flex; }
+  .modal { background:#fff; border-radius:12px; max-width:420px; width:100%; padding:26px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+  .modal h3 { margin:0 0 6px; color:var(--navy); }
+  .amount { font-size:1.8rem; font-weight:bold; color:var(--navy); text-align:center; margin:12px 0; }
+  .status { margin-top:12px; font-size:.9rem; min-height:1.2em; }
+  .status.err { color:var(--red); }
+  .status.ok { color:var(--green); }
+  .btn-row { display:flex; gap:10px; margin-top:16px; }
+  .btn-row button { flex:1; padding:11px; border-radius:6px; border:none; font-weight:bold; cursor:pointer; }
+  #payBtn { background:var(--teal); color:#fff; }
+  #cancelPay { background:#e4ebef; color:var(--text); }
+  #success { display:none; text-align:center; }
+  #success .tick { width:70px; height:70px; border-radius:50%; background:var(--green); color:#fff; font-size:2.2rem; line-height:70px; margin:0 auto 14px; }
+  #success h2 { color:var(--green); }
+  footer { text-align:center; font-size:.8rem; color:#5b6b76; padding:20px; }
+  @media (max-width:600px) { .grid { grid-template-columns:1fr; } header { flex-direction:column; text-align:center; } }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="liutebm_logo.png" alt="LIUTEBM University logo">
+  <div>
+    <h1>LIUTEBM University</h1>
+    <p>Livingstone International University of Tourism Excellence and Business Management</p>
+  </div>
+</header>
+
+<main>
+  <div class="card" id="formCard">
+    <h2>Research Student Registration</h2>
+
+    <div class="warning">
+      ⚠ All students must register for dissertations and projects.<br>
+      All payments must be made using the Approved system by the school!!!
+    </div>
+
+    <div class="fee">
+      <div class="label">Registration fee</div>
+      <div class="amount">K550.00</div>
+    </div>
+
+    <form id="regForm" novalidate>
+      <div class="grid">
+        <div class="full">
+          <label for="fullName">Full Names</label>
+          <input id="fullName" type="text" required>
+        </div>
+        <div>
+          <label for="studentNo">Student Number</label>
+          <input id="studentNo" type="text" required>
+        </div>
+        <div>
+          <label for="year">Year of Study</label>
+          <select id="year" required>
+            <option value="">Select year</option>
+            <option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option><option>Postgraduate</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="program">Program of Study</label>
+          <input id="program" type="text" required>
+        </div>
+        <div>
+          <label for="studyMode">Study Time</label>
+          <select id="studyMode" required>
+            <option value="">Select study time</option>
+            <option>Full Time</option>
+            <option>Distance</option>
+          </select>
+        </div>
+        <div>
+          <label for="phone">Phone Number</label>
+          <input id="phone" type="tel" placeholder="e.g. 0977123456" required>
+          <div class="hint">The payment prompt is sent to this number.</div>
+        </div>
+        <div class="full">
+          <label for="email">Email</label>
+          <input id="email" type="email" required>
+        </div>
+        <div class="full">
+          <label for="address">Address</label>
+          <textarea id="address" required></textarea>
+        </div>
+      </div>
+      <div class="error" id="formError"></div>
+      <button type="submit" class="primary">Continue to Payment (K550)</button>
+    </form>
+  </div>
+
+  <div class="card" id="success">
+    <div class="tick">✓</div>
+    <h2>Registration Submitted</h2>
+    <p>Your details have been sent and you are registered.<br>We will contact you regarding your registration.</p>
+    <p><strong>Amount paid:</strong> K550</p>
+    <p style="font-size:.85rem;color:#5b6b76">Payment reference: <span id="refText"></span></p>
+  </div>
+</main>
+
+<footer>&copy; LIUTEBM University. All rights reserved.</footer>
+
+<!-- Payment modal -->
+<div class="modal-bg" id="payModal">
+  <div class="modal">
+    <h3>Registration Payment</h3>
+    <p>Enter the mobile money number that will receive the payment prompt.</p>
+    <div class="amount">K550.00</div>
+    <label for="payPhone">Mobile Money Number</label>
+    <input id="payPhone" type="tel" placeholder="e.g. 0977123456">
+    <div class="status" id="payStatus"></div>
+    <div class="btn-row">
+      <button id="cancelPay" type="button">Cancel</button>
+      <button id="payBtn" type="button">Pay K550</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Backend base. Same domain: leave empty (uses /api/... on this site).
+const API_BASE = '';
+const REG_FEE = 550;
+const POLL_INTERVAL = 5000;
+const POLL_TIMEOUT = 120000;
+const OK_STATES  = ['successful','success','completed','paid'];
+const BAD_STATES = ['failed','declined','cancelled','rejected','expired'];
+
+let pending = null;
+let payRef = null;
+let polling = false;
+let sessionId = 0;
+
+const $ = id => document.getElementById(id);
+
+function normalizeZmPhone(raw) {
+  let p = String(raw || '').replace(/[^\d+]/g, '');
+  if (p.startsWith('+260')) p = '0' + p.slice(4);
+  else if (p.startsWith('260')) p = '0' + p.slice(3);
+  else if (!p.startsWith('0')) p = '0' + p;
+  return p;
+}
+function setStatus(msg, type) { $('payStatus').textContent = msg; $('payStatus').className = 'status ' + (type || ''); }
+function setPayBtn(disabled, label) { $('payBtn').disabled = disabled; $('payBtn').textContent = label || 'Pay K550'; }
+
+// 1. Validate the form, then open the payment step
+$('regForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('formError');
+  for (const id of ['fullName','studentNo','year','program','studyMode','phone','email','address']) {
+    if (!$(id).value.trim()) { err.textContent = 'Please complete all fields.'; err.style.display = 'block'; $(id).focus(); return; }
+  }
+  if (!/^\S+@\S+\.\S+$/.test($('email').value.trim())) { err.textContent = 'Please enter a valid email address.'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+
+  pending = {
+    full_name: $('fullName').value.trim(),
+    student_number: $('studentNo').value.trim(),
+    year_of_study: $('year').value,
+    program: $('program').value.trim(),
+    study_time: $('studyMode').value,
+    phone: normalizeZmPhone($('phone').value.trim()),
+    email: $('email').value.trim(),
+    address: $('address').value.trim()
+  };
+  $('payPhone').value = pending.phone;
+  setStatus('');
+  setPayBtn(false, 'Pay K550');
+  $('payModal').classList.add('open');
+});
+
+$('cancelPay').addEventListener('click', () => {
+  sessionId++;
+  polling = false;
+  $('payModal').classList.remove('open');
+  setPayBtn(false, 'Pay K550');
+});
+
+// 2. Start the Lipila collection (prompt goes to the phone)
+$('payBtn').addEventListener('click', async () => {
+  if (polling) return;
+  const phone = normalizeZmPhone($('payPhone').value.trim());
+  if (!/^0\d{9}$/.test(phone)) return setStatus('Enter a valid 10-digit number (e.g. 0977123456).', 'err');
+
+  const mySession = ++sessionId;
+  const reference = 'REG' + Date.now() + Math.random().toString(36).slice(2, 8);
+  setPayBtn(true, 'Processing…');
+  setStatus('Sending the payment request to your phone...');
+
+  try {
+    const res = await fetch(API_BASE + '/api/payments/initiate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone, reference, email: pending.email })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) throw new Error(data.error || 'Failed to start payment.');
+    if (mySession !== sessionId) return;
+
+    payRef = data.reference || reference;
+    const status = String(data.status || '').toLowerCase();
+    if (OK_STATES.includes(status)) await onPaid(mySession);
+    else if (BAD_STATES.includes(status)) throw new Error('Payment failed. Please try again.');
+    else waitForPayment(mySession);
+  } catch (err) {
+    if (mySession !== sessionId) return;
+    setStatus(err.message, 'err');
+    setPayBtn(false, 'Pay K550');
+  }
+});
+
+// 3. Poll the payment status until the customer approves or it fails
+async function waitForPayment(mySession) {
+  polling = true;
+  setPayBtn(true, 'Waiting for approval…');
+  const started = Date.now();
+  setStatus('Check your phone and approve the K550 payment...');
+  while (polling && mySession === sessionId) {
+    if (Date.now() - started > POLL_TIMEOUT) {
+      polling = false;
+      setStatus('Payment timed out. If you were debited, contact the school with your number.', 'err');
+      setPayBtn(false, 'Pay K550');
+      return;
+    }
+    await new Promise(r => setTimeout(r, POLL_INTERVAL));
+    if (mySession !== sessionId) return;
+    try {
+      const res = await fetch(API_BASE + '/api/payments/status?reference=' + encodeURIComponent(payRef));
+      const data = await res.json().catch(() => ({}));
+      if (mySession !== sessionId) return;
+      const status = String(data.status || '').toLowerCase();
+      if (OK_STATES.includes(status)) { polling = false; await onPaid(mySession); return; }
+      if (BAD_STATES.includes(status)) {
+        polling = false;
+        setStatus('Payment failed or was declined. Please try again.', 'err');
+        setPayBtn(false, 'Pay K550');
+        return;
+      }
+    } catch (e) { /* network blip: keep polling */ }
+  }
+}
+
+// 4. Payment confirmed: the server re-checks it and saves the registration
+async function onPaid(mySession) {
+  polling = false;
+  setStatus('Payment confirmed. Saving your registration...', 'ok');
+  try {
+    const res = await fetch(API_BASE + '/api/registrations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...pending, payment_reference: payRef })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) throw new Error(data.error || 'Could not save registration.');
+  } catch (err) {
+    if (mySession !== sessionId) return;
+    setStatus('Payment went through but saving failed: ' + err.message + '. Keep reference ' + payRef + ' and contact the school.', 'err');
+    setPayBtn(false, 'Pay K550');
+    return;
+  }
+  $('payModal').classList.remove('open');
+  $('formCard').style.display = 'none';
+  $('refText').textContent = payRef;
+  $('success').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
