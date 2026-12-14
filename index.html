@@ -6,7 +6,7 @@
 <title>LIUTEBM University - Research Student Registration</title>
 <style>
   :root { --navy:#0b3d66; --teal:#1a9bb0; --light:#eef6f9; --red:#d62828; --green:#1b7a33; --text:#1d2b36; }
-  * { box-sizing: border-box; }
+  * { box-sizing:border-box; }
   body { margin:0; font-family:"Segoe UI",Roboto,Arial,sans-serif; background:var(--light); color:var(--text); }
   header { background:var(--navy); color:#fff; padding:18px 24px; display:flex; align-items:center; gap:16px; }
   header img { height:70px; background:#fff; border-radius:6px; padding:4px; }
@@ -15,7 +15,10 @@
   main { max-width:760px; margin:28px auto; padding:0 16px; }
   .card { background:#fff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.08); padding:28px; }
   h2 { color:var(--navy); margin-top:0; text-align:center; }
-  .warning { color:var(--red); font-weight:bold; border:2px solid var(--red); background:#fff0f0; padding:12px 14px; border-radius:8px; margin-bottom:22px; text-align:center; }
+  .warning { color:var(--red); font-weight:bold; border:2px solid var(--red); background:#fff0f0; padding:12px 14px; border-radius:8px; margin-bottom:18px; text-align:center; }
+  .fee { text-align:center; background:#e8f4f8; border-radius:8px; padding:14px; margin-bottom:22px; }
+  .fee .label { font-size:.9rem; color:#4a5d68; }
+  .fee .amount { font-size:1.8rem; font-weight:bold; color:var(--navy); }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .full { grid-column:1 / -1; }
   label { display:block; font-weight:600; margin-bottom:6px; font-size:.92rem; }
@@ -25,8 +28,7 @@
   button.primary { width:100%; margin-top:22px; padding:14px; background:var(--teal); color:#fff; border:none; border-radius:8px; font-size:1rem; font-weight:bold; cursor:pointer; }
   button.primary:hover { background:var(--navy); }
   button:disabled { background:#9ab !important; cursor:not-allowed; }
-  .error { color:var(--red); font-size:.88rem; margin-top:8px; display:none; }
-
+  .error { color:var(--red); font-size:.9rem; margin-top:10px; display:none; }
   .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:16px; z-index:100; }
   .modal-bg.open { display:flex; }
   .modal { background:#fff; border-radius:12px; max-width:420px; width:100%; padding:26px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
@@ -39,13 +41,10 @@
   .btn-row button { flex:1; padding:11px; border-radius:6px; border:none; font-weight:bold; cursor:pointer; }
   #payBtn { background:var(--teal); color:#fff; }
   #cancelPay { background:#e4ebef; color:var(--text); }
-  #otpBox { display:none; margin-top:12px; }
-
   #success { display:none; text-align:center; }
   #success .tick { width:70px; height:70px; border-radius:50%; background:var(--green); color:#fff; font-size:2.2rem; line-height:70px; margin:0 auto 14px; }
   #success h2 { color:var(--green); }
   footer { text-align:center; font-size:.8rem; color:#5b6b76; padding:20px; }
-
   @media (max-width:600px) { .grid { grid-template-columns:1fr; } header { flex-direction:column; text-align:center; } }
 </style>
 </head>
@@ -66,6 +65,11 @@
     <div class="warning">
       ⚠ All students must register for dissertations and projects.<br>
       All payments must be made using the Approved system by the school!!!
+    </div>
+
+    <div class="fee">
+      <div class="label">Registration fee</div>
+      <div class="amount">K550.00</div>
     </div>
 
     <form id="regForm" novalidate>
@@ -100,6 +104,7 @@
         <div>
           <label for="phone">Phone Number</label>
           <input id="phone" type="tel" placeholder="e.g. 0977123456" required>
+          <div class="hint">The payment prompt is sent to this number.</div>
         </div>
         <div class="full">
           <label for="email">Email</label>
@@ -108,11 +113,6 @@
         <div class="full">
           <label for="address">Address</label>
           <textarea id="address" required></textarea>
-        </div>
-        <div class="full">
-          <label for="topic">Research Topic (attach file)</label>
-          <input id="topic" type="file" accept=".pdf,.doc,.docx" required>
-          <div class="hint">PDF, DOC or DOCX, up to 10 MB.</div>
         </div>
       </div>
       <div class="error" id="formError"></div>
@@ -125,7 +125,7 @@
     <h2>Registration Submitted</h2>
     <p>Your details have been sent and you are registered.<br>We will contact you regarding your registration.</p>
     <p><strong>Amount paid:</strong> K550</p>
-    <p class="hint">Payment reference: <span id="refText"></span></p>
+    <p style="font-size:.85rem;color:#5b6b76">Payment reference: <span id="refText"></span></p>
   </div>
 </main>
 
@@ -135,16 +135,9 @@
 <div class="modal-bg" id="payModal">
   <div class="modal">
     <h3>Registration Payment</h3>
-    <p>Choose your network and enter the mobile money number that will receive the payment prompt.</p>
+    <p>Enter the mobile money number that will receive the payment prompt.</p>
     <div class="amount">K550.00</div>
-    <label for="payOperator">Mobile Money Network</label>
-    <select id="payOperator">
-      <option value="">Select network</option>
-      <option value="mtn">MTN Mobile Money</option>
-      <option value="airtel">Airtel Money</option>
-      <option value="zamtel">Zamtel Kwacha</option>
-    </select>
-    <label for="payPhone" style="margin-top:12px;">Mobile Money Number</label>
+    <label for="payPhone">Mobile Money Number</label>
     <input id="payPhone" type="tel" placeholder="e.g. 0977123456">
     <div class="status" id="payStatus"></div>
     <div class="btn-row">
@@ -155,18 +148,18 @@
 </div>
 
 <script>
-// Backend base. Same domain: leave empty. Payments go through /api (Lenco via Fixie static IP).
-const API_BASE = 'https://www.centrelodge-lusaka.com/liutebm2027-registration-students-research';
+// Backend base. Same domain: leave empty (uses /api/... on this site).
+const API_BASE = '';
 const REG_FEE = 550;
 const POLL_INTERVAL = 5000;
 const POLL_TIMEOUT = 120000;
 const OK_STATES  = ['successful','success','completed','paid'];
-const BAD_STATES = ['failed','declined','cancelled','rejected'];
+const BAD_STATES = ['failed','declined','cancelled','rejected','expired'];
 
-let pending = null;   // registration data waiting for payment
-let payRef = null;    // Lenco reference for this payment
+let pending = null;
+let payRef = null;
 let polling = false;
-let sessionId = 0;    // bumps on cancel so stale responses are ignored
+let sessionId = 0;
 
 const $ = id => document.getElementById(id);
 
@@ -180,7 +173,7 @@ function normalizeZmPhone(raw) {
 function setStatus(msg, type) { $('payStatus').textContent = msg; $('payStatus').className = 'status ' + (type || ''); }
 function setPayBtn(disabled, label) { $('payBtn').disabled = disabled; $('payBtn').textContent = label || 'Pay K550'; }
 
-// 1. Validate the form, then open payment BEFORE submitting
+// 1. Validate the form, then open the payment step
 $('regForm').addEventListener('submit', e => {
   e.preventDefault();
   const err = $('formError');
@@ -188,9 +181,6 @@ $('regForm').addEventListener('submit', e => {
     if (!$(id).value.trim()) { err.textContent = 'Please complete all fields.'; err.style.display = 'block'; $(id).focus(); return; }
   }
   if (!/^\S+@\S+\.\S+$/.test($('email').value.trim())) { err.textContent = 'Please enter a valid email address.'; err.style.display = 'block'; return; }
-  const file = $('topic').files[0];
-  if (!file) { err.textContent = 'Please attach your research topic file.'; err.style.display = 'block'; return; }
-  if (file.size > 10 * 1024 * 1024) { err.textContent = 'File must be 10MB or less.'; err.style.display = 'block'; return; }
   err.style.display = 'none';
 
   pending = {
@@ -201,8 +191,7 @@ $('regForm').addEventListener('submit', e => {
     study_time: $('studyMode').value,
     phone: normalizeZmPhone($('phone').value.trim()),
     email: $('email').value.trim(),
-    address: $('address').value.trim(),
-    file: file
+    address: $('address').value.trim()
   };
   $('payPhone').value = pending.phone;
   setStatus('');
@@ -210,32 +199,29 @@ $('regForm').addEventListener('submit', e => {
   $('payModal').classList.add('open');
 });
 
-$('cancelPay').addEventListener('click', cancel);
-function cancel() {
+$('cancelPay').addEventListener('click', () => {
   sessionId++;
   polling = false;
   $('payModal').classList.remove('open');
   setPayBtn(false, 'Pay K550');
-}
+});
 
-// 2. Send the K550 mobile money prompt through the backend (Lenco)
+// 2. Start the Lipila collection (prompt goes to the phone)
 $('payBtn').addEventListener('click', async () => {
   if (polling) return;
-  const operator = $('payOperator').value;
-  if (!operator) return setStatus('Select your mobile money network.', 'err');
   const phone = normalizeZmPhone($('payPhone').value.trim());
   if (!/^0\d{9}$/.test(phone)) return setStatus('Enter a valid 10-digit number (e.g. 0977123456).', 'err');
 
   const mySession = ++sessionId;
   const reference = 'REG' + Date.now() + Math.random().toString(36).slice(2, 8);
   setPayBtn(true, 'Processing…');
-  setStatus('Sending payment request to your phone...');
+  setStatus('Sending the payment request to your phone...');
 
   try {
     const res = await fetch(API_BASE + '/api/payments/initiate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ phone, operator, reference, email: pending.email })
+      body: JSON.stringify({ phone, reference, email: pending.email })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success === false) throw new Error(data.error || 'Failed to start payment.');
@@ -253,7 +239,7 @@ $('payBtn').addEventListener('click', async () => {
   }
 });
 
-// 3. Poll Lenco (through the backend) until the customer approves or it fails
+// 3. Poll the payment status until the customer approves or it fails
 async function waitForPayment(mySession) {
   polling = true;
   setPayBtn(true, 'Waiting for approval…');
@@ -284,23 +270,16 @@ async function waitForPayment(mySession) {
   }
 }
 
-// 4. Payment confirmed: the backend re-checks it, stores the file and the details
+// 4. Payment confirmed: the server re-checks it and saves the registration
 async function onPaid(mySession) {
   polling = false;
   setStatus('Payment confirmed. Saving your registration...', 'ok');
   try {
-    const fd = new FormData();
-    fd.append('topic', pending.file);
-    fd.append('payment_reference', payRef);
-    fd.append('full_name', pending.full_name);
-    fd.append('student_number', pending.student_number);
-    fd.append('year_of_study', pending.year_of_study);
-    fd.append('program', pending.program);
-    fd.append('study_time', pending.study_time);
-    fd.append('phone', pending.phone);
-    fd.append('email', pending.email);
-    fd.append('address', pending.address);
-    const res = await fetch(API_BASE + '/api/registrations', { method: 'POST', body: fd });
+    const res = await fetch(API_BASE + '/api/registrations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...pending, payment_reference: payRef })
+    });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success === false) throw new Error(data.error || 'Could not save registration.');
   } catch (err) {
